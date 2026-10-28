@@ -38,12 +38,23 @@ if __name__ == "__main__":
                         help='How long/wide your electron slab is in cm'
                         )
 
+    parser.add_argument('-n_steps',
+                        nargs='?',
+                        const=1000,
+                        default=1000,
+                        type=float,
+                        help='Total number of steps each photon must take along its path,'
+                             'default is 1000'
+                        )
+
     args = parser.parse_args()
 
     if args.N_phot:
         N_photons = int(args.N_phot)
     if args.w_slab:
         w_slab = args.w_slab
+    if args.n_steps:
+        steps = int(args.n_steps)
 
 # --- Run Monte Carlo Simulation ---
 for p in range(N_photons):
